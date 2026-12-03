@@ -8,6 +8,15 @@
 | A developer | [Inspect state transitions](lib/workflow.ts) | Trace review, scheduling evidence and publication states. |
 | A tester | [Run the synthetic tests](#setup-and-usage) | Follow what happens when approved copy changes. |
 
+Start with the approved synthetic post “A useful verified observation.” Each row changes one field on a fresh copy of that same post.
+
+| Editor’s change | Result |
+| --- | --- |
+| Replace the post text with “A revised observation”. | **Draft.** The approval timestamp is cleared. Submit the revised copy for review. |
+| Add “Provider follow-up” to the administrative notes. | **Approved.** The post text and approval timestamp stay the same. |
+
+Run the example with `node --test tests/workflow.test.mjs`. The approval-scope fixture exercises both edits.
+
 [Complete repository directory tree](docs/DIRECTORY.md)
 
 ## What exactly did the editor approve?
